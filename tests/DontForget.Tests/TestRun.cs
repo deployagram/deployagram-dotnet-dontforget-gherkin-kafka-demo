@@ -2,12 +2,12 @@ using Xunit;
 
 namespace DontForget.Tests;
 
-/// <summary>Holds the Kafka and Schema Registry containers for the test run. The collection fixture starts them once and stops them at the end.</summary>
+/// <summary>Starts Deployagram, then Kafka and the Schema Registry, once for the test run, and stops them at the end.</summary>
 public sealed class TestRun : IAsyncLifetime
 {
-    public KafkaFixture Kafka { get; } = new KafkaFixture();
+    public DontForgetRunFixture Run { get; } = new DontForgetRunFixture();
 
-    public Task InitializeAsync() => Kafka.InitializeAsync();
+    public Task InitializeAsync() => Run.InitializeAsync();
 
-    public Task DisposeAsync() => Kafka.DisposeAsync();
+    public Task DisposeAsync() => Run.DisposeAsync();
 }
